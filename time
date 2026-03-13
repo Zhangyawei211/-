@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>五常国家实时时间</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: #e5e7eb;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .container {
+      width: 100%;
+      max-width: 1100px;
+    }
+    h1 {
+      text-align: center;
+      margin: 0 0 12px;
+      font-size: 2rem;
+    }
+    .subtitle {
+      text-align: center;
+      color: #cbd5e1;
+      margin-bottom: 28px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+      backdrop-filter: blur(10px);
+    }
+    .country {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .city {
+      color: #cbd5e1;
+      margin-bottom: 16px;
+      font-size: 0.95rem;
+    }
+    .time {
+      font-size: 1.8rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+    }
+    .date {
+      color: #cbd5e1;
+      font-size: 0.95rem;
+    }
+    .footer {
+      text-align: center;
+      margin-top: 20px;
+      color: #94a3b8;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>五常国家实时时间</h1>
+    <div class="subtitle">中国、法国、俄罗斯、英国、美国</div>
+
+    <div class="grid" id="clockGrid"></div>
+
+    <div class="footer">页面每秒自动刷新一次</div>
+  </div>
+
+  <script>
+    const clocks = [
+      { country: '中国', city: '北京', timeZone: 'Asia/Shanghai' },
+      { country: '法国', city: '巴黎', timeZone: 'Europe/Paris' },
+      { country: '俄罗斯', city: '莫斯科', timeZone: 'Europe/Moscow' },
+      { country: '英国', city: '伦敦', timeZone: 'Europe/London' },
+      { country: '美国', city: '华盛顿', timeZone: 'America/New_York' }
+    ];
+
+    const grid = document.getElementById('clockGrid');
+
+    function formatTime(timeZone) {
+      const now = new Date();
+      const time = new Intl.DateTimeFormat('zh-CN', {
+        timeZone,
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false
+      }).format(now);
+
+      const date = new Intl.DateTimeFormat('zh-CN', {
+        timeZone,
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric',
+        weekday: 'long'
+      }).format(now);
+
+      return { time, date };
+    }
+
+    function renderClocks() {
+      grid.innerHTML = clocks.map(({ country, city, timeZone }) => {
+        const { time, date } = formatTime(timeZone);
+        return `
+          <div class="card">
+            <div class="country">${country}</div>
+            <div class="city">${city}</div>
+            <div class="time">${time}</div>
+            <div class="date">${date}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    renderClocks();
+    setInterval(renderClocks, 1000);
+  </script>
+</body>
+</html>
